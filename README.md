@@ -1,28 +1,34 @@
-# Project: Terranox AI - Uranium Discovery PoC Pipeline
+# Terranox AI — Uranium Discovery PoC
 
-## 🎯 Objective
-Build a proof-of-concept Machine Learning pipeline tailored for modern mineral (uranium) discovery. The goal is to process multi-spectral satellite imagery and open-source geological/radiometric data to identify geospatial anomalies. 
-This project demonstrates applied Computer Vision and Self-Supervised Learning (SSL) for geospatial data, directly aligning with Terranox AI's mission.
+## What it does
+Finds unusual spots in satellite images that could be uranium deposits — no labeled data needed, the AI teaches itself.
 
-## 🛠 Tech Stack
-- **Language:** Python 3.10+
+## How to use
+
+```bash
+# 1. Install
+pip install -r requirements.txt
+
+# 2. Drop .tif satellite tiles into data/tiles/
+
+# 3. Train
+python main.py --tile_dir data/tiles --in_channels 4 --epochs 100
+```
+
+Results → `checkpoints/` (model) and `outputs/training_curves.png`.
+
+## File map
+
+| File | Does |
+|---|---|
+| `dataset.py` | Reads GeoTIFF tiles |
+| `preprocessing.py` | Random augmentations for SSL |
+| `simclr.py` | ResNet + projection head |
+| `trainer.py` | NT-Xent training loop |
+| `visualization.py` | Heatmaps, band plots, embeddings |
+| `main.py` | Runs everything |
+
+## Tech Stack
 - **Deep Learning:** PyTorch, torchvision
-- **Geospatial & Data:** Rasterio, GeoPandas, NumPy, OpenCV
-- **Modeling:** Self-Supervised Learning (SimCLR or Masked Autoencoders) for feature extraction on unlabeled data.
-
-## 🚀 Tasks for Claude Code
-Please act as an Expert AI/ML Engineer and initialize this project by completing the following tasks:
-
-### 1. Project Scaffolding
-Create the following directory structure and necessary blank `__init__.py` files:
-```text
-terranox_poc/
-├── data/               # Raw and processed geospatial data (ignored in git)
-├── src/
-│   ├── data/           # Data loaders and geospatial preprocessing (Rasterio/GeoPandas)
-│   ├── models/         # PyTorch model definitions (SSL architecture)
-│   ├── training/       # Training loops and loss functions
-│   └── utils/          # Visualization and metrics
-├── notebooks/          # Jupyter notebooks for EDA and visualization
-├── requirements.txt
-└── main.py
+- **Geospatial:** Rasterio, GeoPandas
+- **SSL Method:** SimCLR (self-supervised, no labels required)
